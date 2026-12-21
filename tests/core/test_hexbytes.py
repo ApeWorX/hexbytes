@@ -149,3 +149,9 @@ def test_reduce_consistency():
     loaded = pickle.loads(dumped)
 
     assert loaded == obj
+
+
+def test_non_ascii_hex_string_raises_value_error():
+    with pytest.raises(ValueError, match="may only contain") as exc_info:
+        HexBytes("0xé")
+    assert type(exc_info.value) is ValueError
